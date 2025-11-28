@@ -1,0 +1,71 @@
+<!doctype html>
+<html class="no-js" lang="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HW17.11</title>
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="theme-color" content="#fafafa">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 20px 0;
+      background: #0077cc;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #005fa3;
+    }
+    img {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-top: 15px;
+    }
+    #result {
+      margin-top: 20px;
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+<h1>NASA Astronomy Picture of the Day</h1>
+<button id="loadBtn">Отримати зображення дня</button>
+<div id="result"></div>
+
+<script>
+  document.getElementById("loadBtn").addEventListener("click", async () => {
+    const resultDiv = document.getElementById("result");
+    resultDiv.innerHTML = "Завантаження...";
+    try {
+      const res = await fetch("https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY");
+      if (!res.ok) {
+        resultDiv.innerHTML = "<p style='color:red;'>Помилка при отриманні даних</p>";
+        return;
+      }
+      const data = await res.json();
+      resultDiv.innerHTML = `
+          <h2>${data.title}</h2>
+          <img src="${data.url}" alt="${data.title}"/>
+          <p>${data.explanation}</p>
+        `;
+    } catch (err) {
+      resultDiv.innerHTML = `<p style="color:red;">${err.message}</p>`;
+    }
+  });
+</script>
+
+</body>
+</html>
